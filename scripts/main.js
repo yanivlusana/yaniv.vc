@@ -24,7 +24,9 @@
   function show(screen) {
     for (const s of [lock, home, appv]) s.classList.remove("active");
     screen.classList.add("active");
+    document.body.dataset.screen = screen.id;
   }
+  document.body.dataset.screen = "lockscreen";
 
   // ---------- Slide to unlock ----------
   const slider = document.getElementById("lockSlider");

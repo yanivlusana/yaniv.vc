@@ -1,32 +1,43 @@
 /* ========== Reset & base ========== */
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; overflow: hidden; background: #000; }
+html, body { height: 100%; overflow: hidden; }
 body {
-  font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   color: #fff;
   -webkit-font-smoothing: antialiased;
   user-select: none;
   -webkit-user-select: none;
   touch-action: manipulation;
+  /* default wallpaper — the iOS 1 blue glow — shows on lock; overridden when home/app is active.
+     Extended stops so the glow fills desktop viewports, not just the phone zone. */
+  background:
+    radial-gradient(ellipse at 50% 45%,
+      rgba(50,110,190,1) 0%,
+      rgba(25,65,140,.95) 30%,
+      rgba(12,28,70,.95) 60%,
+      rgba(4,10,30,1) 85%,
+      #000 100%),
+    #000;
 }
+body[data-screen="homescreen"],
+body[data-screen="appview"] { background: #000; }
 button { background: none; border: 0; color: inherit; font: inherit; cursor: pointer; }
 
 /* ========== Device frame ==========
-   On phones: fills the screen. On larger screens: a centered phone-sized viewport. */
+   On phones: fills the screen. On larger screens: phone-sized viewport centered;
+   the wallpaper/black extends past the phone to the viewport edges. */
 #device {
   position: relative;
   width: 100vw;
   height: 100vh;
   overflow: hidden;
-  background: #000;
+  background: transparent;
 }
 @media (min-width: 480px) {
-  body { display: grid; place-items: center; background: #111; }
+  body { display: grid; place-items: center; }
   #device {
     width: 390px;
     height: 844px;
-    border-radius: 44px;
-    box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 10px #1a1a1a, 0 0 0 12px #2a2a2a;
   }
 }
 
@@ -75,14 +86,10 @@ button { background: none; border: 0; color: inherit; font: inherit; cursor: poi
 }
 .screen.active { display: block; }
 
-/* ========== Wallpaper ========== */
-#lockscreen {
-  background:
-    radial-gradient(ellipse at 50% 55%, rgba(40,100,180,.9) 0%, rgba(10,20,50,.95) 45%, #000 100%),
-    #000;
-  background-size: cover;
-  background-position: center;
-}
+/* ========== Wallpaper ==========
+   Lock screen is transparent — body's gradient shows through, so on desktop the
+   wallpaper extends past the phone zone. */
+#lockscreen { background: transparent; }
 #lockscreen.has-wallpaper {
   background-image: url("../assets/wallpapers/earth.jpg");
   background-size: cover;
@@ -168,9 +175,10 @@ button { background: none; border: 0; color: inherit; font: inherit; cursor: poi
 .dock {
   margin: 0 -14px;
   padding: 10px 14px 24px;
-  background: linear-gradient(to bottom, #556070 0%, #2a3240 100%);
-  border-top: 1px solid rgba(255,255,255,.25);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.35);
+  /* iOS 1 silver-metallic dock */
+  background: linear-gradient(to bottom, #8a8f96 0%, #565a63 50%, #2e3136 100%);
+  border-top: 1px solid rgba(255,255,255,.35);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55);
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 4px;
@@ -239,23 +247,35 @@ button { background: none; border: 0; color: inherit; font: inherit; cursor: poi
   align-items: center;
   padding: 0 10px;
   margin-top: 20px;
-  background: linear-gradient(to bottom, #6b7a8a, #3b4a5a);
+  /* iOS 1 blue nav bar */
+  background: linear-gradient(to bottom, #8aa4c8 0%, #5078ae 50%, #3e6499 100%);
   border-bottom: 1px solid rgba(0,0,0,.4);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.4);
 }
 .appbar-back {
   justify-self: start;
-  padding: 4px 10px;
-  border-radius: 6px;
-  font-size: 13px;
+  padding: 3px 10px 3px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
   color: #fff;
-  background: linear-gradient(to bottom, rgba(255,255,255,.25), rgba(0,0,0,.1));
-  border: 1px solid rgba(0,0,0,.3);
+  background: linear-gradient(to bottom, #8aa4c8 0%, #3e6499 100%);
+  border: 1px solid rgba(0,0,0,.45);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45);
+  text-shadow: 0 -1px 0 rgba(0,0,0,.35);
+}
+.appbar-back::before {
+  content: "◀";
+  margin-right: 4px;
+  font-size: 10px;
+  position: relative;
+  top: -1px;
 }
 .appbar-title {
   text-align: center;
   font-size: 17px;
   font-weight: 700;
-  text-shadow: 0 1px 0 rgba(0,0,0,.35);
+  text-shadow: 0 -1px 0 rgba(0,0,0,.4);
 }
 .appbody { flex: 1; overflow: auto; background: #f2f2f2; color: #222; }
 
