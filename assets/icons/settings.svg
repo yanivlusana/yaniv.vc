@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d0d0d0"/><stop offset="1" stop-color="#6a6a6a"/></linearGradient>
+    <linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f4f4"/><stop offset="1" stop-color="#7a7a7a"/></linearGradient>
+  </defs>
+  <rect width="100" height="100" fill="url(#bg)"/>
+  <g transform="translate(40 50)">
+    <polygon fill="url(#gr)" stroke="#2a2a2a" stroke-width="1" points="26,0 17.47,7.23 18.38,18.38 7.23,17.47 0,26 -7.23,17.47 -18.38,18.38 -17.47,7.23 -26,0 -17.47,-7.23 -18.38,-18.38 -7.23,-17.47 0,-26 7.23,-17.47 18.38,-18.38 17.47,-7.23"/>
+    <circle r="9" fill="#2a2a2a"/>
+  </g>
+  <g transform="translate(76 30)">
+    <polygon fill="url(#gr)" stroke="#2a2a2a" stroke-width=".8" points="14,0 9.41,3.89 9.9,9.9 3.89,9.41 0,14 -3.89,9.41 -9.9,9.9 -9.41,3.89 -14,0 -9.41,-3.89 -9.9,-9.9 -3.89,-9.41 0,-14 3.89,-9.41 9.9,-9.9 9.41,-3.89"/>
+    <circle r="4.5" fill="#2a2a2a"/>
+  </g>
+  <g transform="translate(78 78)">
+    <polygon fill="url(#gr)" stroke="#2a2a2a" stroke-width=".7" points="11,0 7.39,3.07 7.78,7.78 3.07,7.39 0,11 -3.07,7.39 -7.78,7.78 -7.39,3.07 -11,0 -7.39,-3.07 -7.78,-7.78 -3.07,-7.39 0,-11 3.07,-7.39 7.78,-7.78 7.39,-3.07"/>
+    <circle r="3.5" fill="#2a2a2a"/>
+  </g>
+</svg>

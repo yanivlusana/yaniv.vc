@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="theme-color" content="#000000" />
+  <title>Yaniv Lusana</title>
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <div id="device">
+    <!-- status bar is shared between lock and home -->
+    <div id="statusbar">
+      <div class="sb-left">
+        <span class="signal" aria-label="signal">
+          <span class="bar" style="height:3px"></span>
+          <span class="bar" style="height:5px"></span>
+          <span class="bar" style="height:7px"></span>
+          <span class="bar" style="height:9px"></span>
+          <span class="bar off" style="height:11px"></span>
+        </span>
+        <span class="carrier">AT&amp;T</span>
+        <svg class="wifi" viewBox="0 0 20 14" width="15" height="11" aria-hidden="true">
+          <path fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" d="M2 6 Q10 -1 18 6 M5 9 Q10 4 15 9"/>
+          <circle cx="10" cy="12" r="1.3" fill="#fff"/>
+        </svg>
+      </div>
+      <div class="sb-center" id="clock">--:--</div>
+      <div class="sb-right">
+        <svg class="bt" viewBox="0 0 8 14" width="7" height="12" aria-hidden="true">
+          <path fill="none" stroke="#fff" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" d="M2 4 L6 7 L2 10 L2 4 M2 4 L6 1 L6 7 L2 13 L6 10 L6 7"/>
+        </svg>
+        <span class="battery"><span class="battery-level"></span></span>
+      </div>
+    </div>
+
+    <!-- LOCK SCREEN -->
+    <section id="lockscreen" class="screen active">
+      <div class="lock-time">
+        <div class="lock-hour" id="lockHour">--:--</div>
+        <div class="lock-date" id="lockDate">—</div>
+      </div>
+      <div class="lock-slider" id="lockSlider">
+        <div class="lock-track">
+          <div class="lock-track-text">slide to unlock</div>
+          <div class="lock-handle" id="lockHandle">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path d="M8 5l9 7-9 7z" fill="#7a7a7a"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOME SCREEN -->
+    <section id="homescreen" class="screen">
+      <div class="app-grid">
+        <!-- row 1 -->
+        <button class="app" data-app="sms"><span class="icon icon-sms"></span><span class="label">Text</span></button>
+        <button class="app" data-app="calendar"><span class="icon icon-calendar"></span><span class="label">Calendar</span></button>
+        <button class="app" data-app="photos"><span class="icon icon-photos"></span><span class="label">Photos</span></button>
+        <button class="app" data-app="camera"><span class="icon icon-camera"></span><span class="label">Camera</span></button>
+        <!-- row 2 -->
+        <button class="app" data-app="youtube"><span class="icon icon-youtube"></span><span class="label">YouTube</span></button>
+        <button class="app" data-app="stocks"><span class="icon icon-stocks"></span><span class="label">Stocks</span></button>
+        <button class="app" data-app="maps"><span class="icon icon-maps"></span><span class="label">Maps</span></button>
+        <button class="app" data-app="weather"><span class="icon icon-weather"></span><span class="label">Weather</span></button>
+        <!-- row 3 -->
+        <button class="app" data-app="clock"><span class="icon icon-clock"></span><span class="label">Clock</span></button>
+        <button class="app" data-app="calc"><span class="icon icon-calc"></span><span class="label">Calculator</span></button>
+        <button class="app" data-app="notes"><span class="icon icon-notes"></span><span class="label">Notes</span></button>
+        <button class="app" data-app="settings"><span class="icon icon-settings"></span><span class="label">Settings</span></button>
+      </div>
+
+      <div class="dock">
+        <button class="app" data-app="phone"><span class="icon icon-phone"></span><span class="label">Phone</span></button>
+        <button class="app" data-app="mail"><span class="icon icon-mail"></span><span class="label">Mail</span></button>
+        <button class="app" data-app="safari"><span class="icon icon-safari"></span><span class="label">Safari</span></button>
+        <button class="app" data-app="ipod"><span class="icon icon-ipod"></span><span class="label">iPod</span></button>
+      </div>
+    </section>
+
+    <!-- APP VIEW (for internal apps like Text QR, Notes, Photos, etc.) -->
+    <section id="appview" class="screen">
+      <header class="appbar">
+        <button class="appbar-back" id="appBack">Home</button>
+        <div class="appbar-title" id="appTitle"></div>
+        <div class="appbar-spacer"></div>
+      </header>
+      <div class="appbody" id="appBody"></div>
+    </section>
+  </div>
+
+  <script src="scripts/main.js" defer></script>
+</body>
+</html>
