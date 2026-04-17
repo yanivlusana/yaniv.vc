@@ -8,20 +8,8 @@ body {
   user-select: none;
   -webkit-user-select: none;
   touch-action: manipulation;
-  /* default wallpaper — the iOS 1 deep navy glow — shows on lock; overridden when home/app active.
-     Deeper, more saturated royal/navy blue with a tighter highlight (matches the stock iPhone OS 1
-     lock screen, where the glow sits slightly below center and falls off to near-black). */
-  background:
-    radial-gradient(ellipse 70% 55% at 50% 55%,
-      rgba(45,90,170,1) 0%,
-      rgba(22,48,115,1) 35%,
-      rgba(8,18,55,1) 65%,
-      rgba(3,6,20,1) 85%,
-      #000 100%),
-    #000;
+  background: #000;
 }
-body[data-screen="homescreen"],
-body[data-screen="appview"] { background: #000; }
 button { background: none; border: 0; color: inherit; font: inherit; cursor: pointer; }
 
 /* ========== Device frame ==========
@@ -43,7 +31,8 @@ button { background: none; border: 0; color: inherit; font: inherit; cursor: poi
 }
 
 /* ========== Status bar ==========
-   iOS 1: 20px tall, subtle top-to-bottom near-black gradient, tight 12px Helvetica Bold. */
+   iOS 1: 20px tall, subtle top-to-bottom near-black gradient, tight 12px Helvetica Bold.
+   On lock screen the center shows a padlock + clock. */
 #statusbar {
   position: absolute;
   top: 0; left: 0; right: 0;
@@ -60,12 +49,16 @@ button { background: none; border: 0; color: inherit; font: inherit; cursor: poi
   background: linear-gradient(to bottom, #2a2a2a 0%, #000 100%);
 }
 .sb-left  { display: flex; align-items: center; gap: 5px; padding-left: 2px; }
+.sb-center { display: flex; align-items: center; gap: 4px; justify-self: center; }
 .sb-right { justify-self: end; display: flex; align-items: center; gap: 4px; padding-right: 2px; }
 .signal { display: inline-flex; gap: 1px; align-items: flex-end; height: 9px; }
 .signal .bar { width: 2.5px; background: #fff; border-radius: 0.5px; }
 .signal .bar.off { background: rgba(255,255,255,.35); }
 .carrier { letter-spacing: .1px; font-weight: 700; }
-.wifi, .bt { display: inline-block; fill: #fff; }
+.padlock { display: inline-block; margin-top: -1px; }
+/* Hide the padlock on home/app — only shown on lock */
+body[data-screen="homescreen"] .padlock,
+body[data-screen="appview"] .padlock { display: none; }
 .battery {
   display: inline-block;
   position: relative;
@@ -84,6 +77,17 @@ button { background: none; border: 0; color: inherit; font: inherit; cursor: poi
 }
 #clock { font-variant-numeric: tabular-nums; }
 
+/* Desktop: status bar spans the full viewport width (like iPad) */
+@media (min-width: 480px) {
+  #statusbar {
+    position: fixed;
+    left: 0; right: 0; top: 0;
+    width: 100vw;
+    padding: 0 14px;
+    z-index: 200;
+  }
+}
+
 /* ========== Screens (lock / home / app) ========== */
 .screen {
   position: absolute; inset: 0;
@@ -92,32 +96,34 @@ button { background: none; border: 0; color: inherit; font: inherit; cursor: poi
 .screen.active { display: block; }
 
 /* ========== Wallpaper ==========
-   Lock screen is transparent — body's gradient shows through, so on desktop the
-   wallpaper extends past the phone zone. */
-#lockscreen { background: transparent; }
-#lockscreen.has-wallpaper {
+   iOS 1 lock wallpaper: NASA Blue Marble on black. On desktop the image is
+   phone-sized and centered; the surrounding black extends to the viewport edges. */
+#lockscreen {
+  background-color: #000;
   background-image: url("../assets/wallpapers/earth.jpg");
-  background-size: cover;
-  background-position: center;
+  background-repeat: no-repeat;
+  background-position: center 56%;
+  background-size: 112% auto;
 }
 #homescreen { background: #000; }
 
 /* ========== Lock screen ========== */
 #lockscreen { padding-top: 20px; }
 .lock-time {
-  margin-top: 68px;
+  margin-top: 26px;
   text-align: center;
-  text-shadow: 0 2px 6px rgba(0,0,0,.55);
+  text-shadow: 0 1px 3px rgba(0,0,0,.7);
 }
 .lock-hour {
-  font-size: 96px;
-  font-weight: 100;
-  letter-spacing: -3px;
+  /* iOS 1 lock clock is white Helvetica, medium weight, around 56px — not ultralight. */
+  font-size: 56px;
+  font-weight: 500;
+  letter-spacing: -1px;
   line-height: 1;
 }
 .lock-date {
-  margin-top: 4px;
-  font-size: 18px;
+  margin-top: 2px;
+  font-size: 15px;
   font-weight: 500;
   letter-spacing: 0;
   opacity: .95;
@@ -126,6 +132,14 @@ button { background: none; border: 0; color: inherit; font: inherit; cursor: poi
 .lock-slider {
   position: absolute;
   left: 10px; right: 10px; bottom: 18px;
+}
+/* Desktop: slide-to-unlock spans the full viewport width (like iPad) */
+@media (min-width: 480px) {
+  .lock-slider {
+    position: fixed;
+    left: 14px; right: 14px; bottom: 14px;
+    z-index: 200;
+  }
 }
 .lock-track {
   position: relative;
