@@ -108,28 +108,39 @@
       title: "Mail",
       html: `
         <div class="mail-picker">
-          <h2>Send Yaniv an email</h2>
-          <p>Pick an inbox.</p>
-          ${EMAILS.map(e => `
-            <a class="mail-option" href="mailto:${e.addr}">
-              <div class="m-label">${e.label}</div>
-              <div class="m-addr">${e.addr}</div>
-            </a>`).join("")}
+          <h2>Accounts</h2>
+          <div class="mail-group">
+            ${EMAILS.map(e => `
+              <a class="mail-option" href="mailto:${e.addr}">
+                <div class="m-meta">
+                  <div class="m-label">${e.label}</div>
+                  <div class="m-addr">${e.addr}</div>
+                </div>
+                <div class="m-chevron">›</div>
+              </a>`).join("")}
+          </div>
         </div>`
     }),
 
-    notes: () => openApp({
-      title: "Notes",
-      html: `
-        <div class="notes">
-          <div class="paper">
+    notes: () => {
+      const now = new Date();
+      const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      const h12 = ((now.getHours() + 11) % 12) + 1;
+      const ampm = now.getHours() >= 12 ? "PM" : "AM";
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      const dateStr = `${MONTHS[now.getMonth()]} ${now.getDate()}, ${now.getFullYear()} ${h12}:${mm} ${ampm}`;
+      openApp({
+        title: "Notes",
+        html: `
+          <div class="notes">
+            <div class="note-date">${dateStr}</div>
             <h1>Hi, I'm Yaniv.</h1>
             <p>I invest at GS Futures, where we back early-stage founders building the future.</p>
             <p>This site is a small love letter to the first iPhone — tap around. Everything is clickable.</p>
             <p><em>(This bio is a placeholder — Yaniv will replace it.)</em></p>
-          </div>
-        </div>`
-    }),
+          </div>`
+      });
+    },
 
     photos: () => openApp({
       title: "Photos",
