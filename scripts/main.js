@@ -73,10 +73,16 @@
   const LINKS = {
     phone: "https://www.linkedin.com/in/yanivx/",
     safari: "https://medium.com/@yaniv_lusana",
-    ipod: "https://open.spotify.com/user/ylusana?si=59321f1f35d548f6",
-    calendar: null, // TODO: Yaniv to provide Calendly URL
-    youtube: null, stocks: null, maps: null, weather: null, camera: null
+    ipod: "https://open.spotify.com/user/ylusana?si=59321f1f35d548f6"
   };
+
+  // Photos (thumbs/<name>.jpg for grid, full/<name>.jpg for detail)
+  const PHOTOS = [
+    "L1000030", "L1000037", "L1000057",
+    "L1000951", "L1001027", "L1001038",
+    "L1021386", "L1021388", "L1021405",
+    "1"
+  ];
 
   const EMAILS = [
     { label: "Work", addr: "yaniv@gsfutures.vc" },
@@ -142,43 +148,70 @@
       });
     },
 
-    photos: () => openApp({
-      title: "Photos",
-      html: `
-        <div class="stub">
-          <h2>Photos — coming soon</h2>
-          <p>Gallery of Yaniv's Lightroom work.<br/>Add JPEGs to <code>assets/photos/</code>.</p>
-        </div>`
-    }),
-
-    calendar: () => openApp({
-      title: "Calendar",
-      html: `
-        <div class="stub">
-          <h2>Calendar</h2>
-          <p>Calendly link coming — Yaniv hasn't shared it yet.</p>
-        </div>`
-    }),
-
-    // decorative stubs
-    camera:   () => openApp({ title: "Camera",   html: `<div class="stub"><h2>Camera</h2><p>Smile.</p></div>` }),
-    youtube:  () => openApp({ title: "YouTube",  html: `<div class="stub"><h2>YouTube</h2><p>Coming soon.</p></div>` }),
-    stocks:   () => openApp({ title: "Stocks",   html: `<div class="stub"><h2>Stocks</h2><p>Markets closed.</p></div>` }),
-    maps:     () => openApp({ title: "Maps",     html: `<div class="stub"><h2>Maps</h2><p>You are here.</p></div>` }),
-    weather:  () => openApp({ title: "Weather",  html: `<div class="stub"><h2>Weather</h2><p>72° and sunny.</p></div>` }),
-    clock:    () => openApp({ title: "Clock",    html: `<div class="stub"><h2>Clock</h2><p id="bigclock" style="font-size:60px;color:#222;margin-top:40px">${document.getElementById("clock").textContent}</p></div>` }),
-    calc:     () => openApp({ title: "Calculator", html: `<div class="stub"><h2>Calculator</h2><p>Coming soon.</p></div>` }),
-    settings: () => openApp({ title: "Settings",   html: `<div class="stub"><h2>Settings</h2><p>Coming soon.</p></div>` }),
+    photos: () => {
+      openApp({
+        title: "Photo Library",
+        html: `
+          <div class="photos-grid">
+            ${PHOTOS.map((name, i) => `
+              <button class="photo-cell" data-idx="${i}" aria-label="Photo ${i+1}">
+                <img src="assets/photos/thumbs/${name}.jpg" alt="" loading="lazy" />
+              </button>`).join("")}
+          </div>`
+      });
+      const grid = body.querySelector(".photos-grid");
+      grid.addEventListener("click", (e) => {
+        const cell = e.target.closest(".photo-cell");
+        if (!cell) return;
+        openPhotoDetail(Number(cell.dataset.idx));
+      });
+    }
   };
 
+  // ---------- Photo detail (fullscreen lightbox within app view) ----------
+  function openPhotoDetail(idx) {
+    const name = PHOTOS[idx];
+    title.textContent = `${idx + 1} of ${PHOTOS.length}`;
+    body.innerHTML = `
+      <div class="photo-detail">
+        <img src="assets/photos/full/${name}.jpg" alt="" />
+        <button class="photo-nav prev" aria-label="Previous">‹</button>
+        <button class="photo-nav next" aria-label="Next">›</button>
+      </div>`;
+    // Back button temporarily returns to the grid instead of home
+    const backBtn = document.getElementById("appBack");
+    const prevHandler = backBtn.onclick;
+    backBtn.textContent = "Photos";
+    backBtn.onclick = () => {
+      backBtn.textContent = "Home";
+      backBtn.onclick = prevHandler;
+      APPS.photos();
+    };
+    body.querySelector(".prev").onclick = () => openPhotoDetail((idx - 1 + PHOTOS.length) % PHOTOS.length);
+    body.querySelector(".next").onclick = () => openPhotoDetail((idx + 1) % PHOTOS.length);
+  }
+
+  // Apps that are wired up (external link OR in-app view).
+  // Everything else is static — no click handler, no press feedback.
+  const WIRED = new Set(["phone", "safari", "ipod", "sms", "mail", "notes", "photos"]);
+
   document.querySelectorAll(".app").forEach(btn => {
+    const name = btn.dataset.app;
+    if (!WIRED.has(name)) {
+      btn.classList.add("static");
+      btn.disabled = true;
+      btn.tabIndex = -1;
+      return;
+    }
     btn.addEventListener("click", () => {
-      const name = btn.dataset.app;
       if (LINKS[name]) return openExternal(LINKS[name]);
       const fn = APPS[name];
       if (fn) fn();
     });
   });
+
+  // Default back-button handler: return to home screen.
+  document.getElementById("appBack").onclick = () => show(home);
 
   document.getElementById("appBack").addEventListener("click", () => show(home));
 })();

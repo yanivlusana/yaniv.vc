@@ -3,3 +3,9 @@ node_modules/
 .vscode/
 .claude/
 HANDOFF.md
+
+# Original full-res photos; only thumbs/ and full/ are shipped
+assets/photos/*.jpg
+assets/photos/*.JPG
+!assets/photos/thumbs/
+!assets/photos/full/
