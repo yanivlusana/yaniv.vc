@@ -46,7 +46,7 @@ button { background: none; border: 0; color: inherit; font: inherit; cursor: poi
   letter-spacing: 0;
   color: #fff;
   z-index: 100;
-  /* Vintage iOS 1/2 pinstripe metallic over near-black gradient */
+  /* Translucent dark gradient — wallpaper shows through faintly, iOS 1/2 style */
   background:
     repeating-linear-gradient(
       90deg,
@@ -55,7 +55,9 @@ button { background: none; border: 0; color: inherit; font: inherit; cursor: poi
       transparent 1px,
       transparent 3px
     ),
-    linear-gradient(to bottom, #2f2f2f 0%, #050505 100%);
+    linear-gradient(to bottom, rgba(30,30,30,.55) 0%, rgba(0,0,0,.82) 100%);
+  backdrop-filter: blur(10px) saturate(130%);
+  -webkit-backdrop-filter: blur(10px) saturate(130%);
 }
 .sb-left  { display: flex; align-items: center; gap: 5px; padding-left: 2px; }
 .sb-center { display: flex; align-items: center; gap: 4px; justify-self: center; }
@@ -121,47 +123,63 @@ body[data-screen="appview"] .padlock { display: none; }
 /* ========== Lock screen ========== */
 #lockscreen { padding-top: 20px; }
 .lock-time {
-  margin-top: 26px;
+  margin-top: 18px;
   text-align: center;
-  text-shadow: 0 1px 3px rgba(0,0,0,.7);
+  text-shadow: 0 2px 4px rgba(0,0,0,.7);
 }
 .lock-hour {
-  /* iOS 1 lock clock is white Helvetica, medium weight, around 56px — not ultralight. */
-  font-size: 56px;
-  font-weight: 500;
-  letter-spacing: -1px;
+  /* iOS 1 lock clock is thin Helvetica at ~72px, weight 300-400 */
+  font-size: 72px;
+  font-weight: 400;
+  letter-spacing: -2px;
   line-height: 1;
 }
 .lock-date {
-  margin-top: 2px;
+  margin-top: 4px;
   font-size: 15px;
   font-weight: 500;
   letter-spacing: 0;
   opacity: .95;
 }
 
-/* Dark-grey pinstripe bay that holds the slider track — matches iOS 1 */
+/* Mobile: rounded translucent floating bar with margin from edges —
+   matches iOS 1/2 lock screen where wallpaper shows faintly through. */
 .lock-slider {
   position: absolute;
-  left: 0; right: 0; bottom: 0;
-  padding: 10px 10px 14px;
+  left: 8px; right: 8px; bottom: 10px;
+  padding: 3px;
+  border-radius: 12px;
   background:
-    repeating-linear-gradient(
-      90deg,
-      rgba(255,255,255,.04) 0px,
-      rgba(255,255,255,.04) 1px,
-      transparent 1px,
-      transparent 3px
-    ),
-    linear-gradient(to bottom, #3c3c3c 0%, #1a1a1a 100%);
-  border-top: 1px solid rgba(255,255,255,.1);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 -2px 8px rgba(0,0,0,.5);
+    linear-gradient(to bottom,
+      rgba(0,0,0,.45) 0%,
+      rgba(0,0,0,.65) 100%);
+  backdrop-filter: blur(10px) saturate(130%);
+  -webkit-backdrop-filter: blur(10px) saturate(130%);
+  border: 1px solid rgba(255,255,255,.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.2),
+    0 1px 4px rgba(0,0,0,.4);
 }
-/* Desktop: bay spans the full viewport; the track inside is constrained. */
+
+/* Desktop: bay spans the full viewport edge-to-edge, still translucent. */
 @media (min-width: 480px) {
   .lock-slider {
     position: fixed;
+    left: 0; right: 0; bottom: 0;
+    border-radius: 0;
+    border: 0;
+    border-top: 1px solid rgba(255,255,255,.1);
     padding: 12px 16px;
+    background:
+      repeating-linear-gradient(
+        90deg,
+        rgba(255,255,255,.04) 0px,
+        rgba(255,255,255,.04) 1px,
+        transparent 1px,
+        transparent 3px
+      ),
+      linear-gradient(to bottom, rgba(45,45,45,.82) 0%, rgba(15,15,15,.88) 100%);
+    box-shadow: 0 -2px 8px rgba(0,0,0,.5);
     z-index: 200;
     display: flex;
     justify-content: center;
@@ -550,25 +568,25 @@ body[data-screen="appview"] .padlock { display: none; }
   overflow: hidden;
   color: #fff;
   text-align: center;
-  border: 1px solid rgba(0,0,0,.55);
-  /* Dark translucent blue glass + top specular sheen */
+  border: 1px solid rgba(255,255,255,.22);
+  /* Dark glass — desaturated blue-gray, iOS 1/2 UIAlertView */
   background:
-    /* top-half gloss highlight */
+    /* subtle top gloss */
     linear-gradient(to bottom,
-      rgba(255,255,255,.28) 0%,
-      rgba(255,255,255,.06) 48%,
-      rgba(255,255,255,0)   49%,
-      rgba(255,255,255,.04) 100%),
-    /* translucent blue body */
+      rgba(255,255,255,.18) 0%,
+      rgba(255,255,255,.04) 35%,
+      rgba(255,255,255,0)   36%,
+      rgba(255,255,255,.03) 100%),
+    /* translucent dark blue-gray body */
     linear-gradient(to bottom,
-      rgba(50,80,130,.82) 0%,
-      rgba(22,42,82,.88)  100%);
-  backdrop-filter: blur(10px) saturate(140%);
-  -webkit-backdrop-filter: blur(10px) saturate(140%);
+      rgba(35,45,65,.78) 0%,
+      rgba(18,26,42,.84) 100%);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.55),
-    inset 0 -1px 0 rgba(0,0,0,.35),
-    0 12px 32px rgba(0,0,0,.55);
+    inset 0 1px 0 rgba(255,255,255,.35),
+    inset 0 -1px 0 rgba(0,0,0,.4),
+    0 14px 40px rgba(0,0,0,.6);
 }
 
 .alert-body { padding: 18px 18px 14px; }
@@ -594,25 +612,25 @@ body[data-screen="appview"] .padlock { display: none; }
 }
 .alert-btn {
   flex: 1;
-  padding: 10px 0;
+  padding: 9px 0;
   font-size: 15px;
   font-weight: 500;
   font-family: inherit;
   color: #fff;
   cursor: pointer;
-  border: 1px solid rgba(0,0,0,.55);
+  border: 1px solid rgba(255,255,255,.2);
   border-radius: 8px;
   text-shadow: 0 1px 1px rgba(0,0,0,.55);
-  /* Glossy blue pill — gloss layer + color layer */
+  /* Subtle dark translucent pill with a faint top sheen */
   background:
     linear-gradient(to bottom,
-      rgba(255,255,255,.50) 0%,
-      rgba(255,255,255,.12) 48%,
-      rgba(0,0,0,.04) 52%,
-      rgba(0,0,0,.18) 100%),
-    linear-gradient(to bottom, #6a8fd0 0%, #385da0 100%);
+      rgba(255,255,255,.22) 0%,
+      rgba(255,255,255,.08) 45%,
+      rgba(0,0,0,.08)       52%,
+      rgba(0,0,0,.18)       100%),
+    linear-gradient(to bottom, rgba(70,85,115,.65), rgba(40,55,85,.75));
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.75),
+    inset 0 1px 0 rgba(255,255,255,.28),
     inset 0 -1px 0 rgba(0,0,0,.35),
     0 1px 2px rgba(0,0,0,.35);
 }
