@@ -490,63 +490,90 @@ body[data-screen="appview"] .padlock { display: none; }
 /* ========== Unlock transition ========== */
 #lockscreen.unlocking { transform: translateY(-100%); transition: transform .35s ease-out; }
 
-/* ===== Intro alert (iOS 1 blue UIAlertView) ===== */
+/* ===== Intro alert (iOS 1/2 UIAlertView — glass dark blue with glossy pills) ===== */
 .alert-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,.35);
+  background: rgba(0,0,0,.42);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 1000;
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: "Helvetica", "Helvetica Neue", Arial, sans-serif;
 }
 .alert-overlay.hidden { display: none; }
+
 .alert-box {
   width: min(280px, calc(100vw - 40px));
-  background: linear-gradient(to bottom,
-    #4a78c7 0%,
-    #2f57a3 55%,
-    #23468c 100%);
-  border: 1px solid rgba(0,0,0,.5);
   border-radius: 10px;
-  color: #fff;
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.35),
-    0 10px 30px rgba(0,0,0,.6);
   overflow: hidden;
+  color: #fff;
   text-align: center;
+  border: 1px solid rgba(0,0,0,.55);
+  /* Dark translucent blue glass + top specular sheen */
+  background:
+    /* top-half gloss highlight */
+    linear-gradient(to bottom,
+      rgba(255,255,255,.28) 0%,
+      rgba(255,255,255,.06) 48%,
+      rgba(255,255,255,0)   49%,
+      rgba(255,255,255,.04) 100%),
+    /* translucent blue body */
+    linear-gradient(to bottom,
+      rgba(50,80,130,.82) 0%,
+      rgba(22,42,82,.88)  100%);
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.55),
+    inset 0 -1px 0 rgba(0,0,0,.35),
+    0 12px 32px rgba(0,0,0,.55);
 }
+
 .alert-body { padding: 18px 18px 14px; }
 .alert-body h3 {
   font-size: 17px;
   font-weight: 700;
   line-height: 22px;
   margin: 0 0 6px;
-  text-shadow: 0 1px 0 rgba(0,0,0,.25);
+  text-shadow: 0 1px 1px rgba(0,0,0,.55);
 }
 .alert-body p {
   font-size: 13px;
   line-height: 17px;
   margin: 0;
-  color: rgba(255,255,255,.92);
+  color: rgba(255,255,255,.94);
+  text-shadow: 0 1px 1px rgba(0,0,0,.45);
 }
+
 .alert-buttons {
   display: flex;
-  border-top: 1px solid rgba(0,0,0,.35);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.18);
+  gap: 10px;
+  padding: 0 12px 12px;
 }
 .alert-btn {
   flex: 1;
-  padding: 11px 0;
-  background: transparent;
-  border: 0;
-  color: #fff;
-  font-size: 17px;
+  padding: 10px 0;
+  font-size: 15px;
+  font-weight: 500;
   font-family: inherit;
+  color: #fff;
   cursor: pointer;
-  text-shadow: 0 1px 0 rgba(0,0,0,.25);
+  border: 1px solid rgba(0,0,0,.55);
+  border-radius: 8px;
+  text-shadow: 0 1px 1px rgba(0,0,0,.55);
+  /* Glossy blue pill — gloss layer + color layer */
+  background:
+    linear-gradient(to bottom,
+      rgba(255,255,255,.50) 0%,
+      rgba(255,255,255,.12) 48%,
+      rgba(0,0,0,.04) 52%,
+      rgba(0,0,0,.18) 100%),
+    linear-gradient(to bottom, #6a8fd0 0%, #385da0 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.75),
+    inset 0 -1px 0 rgba(0,0,0,.35),
+    0 1px 2px rgba(0,0,0,.35);
 }
-.alert-btn + .alert-btn { border-left: 1px solid rgba(0,0,0,.35); box-shadow: inset 1px 0 0 rgba(255,255,255,.18); }
 .alert-btn.primary { font-weight: 700; }
-.alert-btn:active { background: rgba(255,255,255,.15); }
+.alert-btn:active { filter: brightness(.85); }

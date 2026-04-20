@@ -1,18 +1,10 @@
 (() => {
   // ---------- Intro alert ----------
-  // Shown over the lock screen on load. Enter dismisses; Exit destination TBD.
+  // Only Enter is wired. Exit is static until Yaniv decides its destination.
   const introAlert = document.getElementById("introAlert");
   if (introAlert) {
-    introAlert.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-action]");
-      if (!btn) return;
-      if (btn.dataset.action === "enter") {
-        introAlert.classList.add("hidden");
-      } else if (btn.dataset.action === "exit") {
-        // TODO: Yaniv to decide where Exit should lead. For now, dismiss.
-        introAlert.classList.add("hidden");
-      }
-    });
+    const enterBtn = introAlert.querySelector('[data-action="enter"]');
+    enterBtn?.addEventListener("click", () => introAlert.classList.add("hidden"));
   }
 
   // ---------- Clock + date ----------
