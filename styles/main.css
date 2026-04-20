@@ -244,14 +244,38 @@ body[data-screen="appview"] .padlock { display: none; }
 }
 .dock {
   margin: 0 -14px;
-  padding: 10px 14px 24px;
-  /* iOS 1 silver-metallic dock */
-  background: linear-gradient(to bottom, #8a8f96 0%, #565a63 50%, #2e3136 100%);
-  border-top: 1px solid rgba(255,255,255,.35);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.55);
+  padding: 8px 14px 6px;
+  /* iOS 1 silver-metallic dock: pinstripe + silver-top/dark-band-bottom gradient */
+  background:
+    /* top specular sheen */
+    linear-gradient(to bottom,
+      rgba(255,255,255,.22) 0%,
+      rgba(255,255,255,0) 30%),
+    /* subtle vertical pinstripe (metallic texture) */
+    repeating-linear-gradient(
+      90deg,
+      rgba(255,255,255,.04) 0px,
+      rgba(255,255,255,.04) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    /* silver upper → darker band where labels sit */
+    linear-gradient(to bottom,
+      #a6abb3 0%,
+      #858a92 52%,
+      #555a62 62%,
+      #2f3339 100%);
+  border-top: 1px solid rgba(255,255,255,.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.75),
+    inset 0 -1px 0 rgba(0,0,0,.3);
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 4px;
+}
+/* Dock labels sit on the darker band — add extra shadow to read on metal */
+.dock .label {
+  text-shadow: 0 1px 1px rgba(0,0,0,.8);
 }
 
 .app {
