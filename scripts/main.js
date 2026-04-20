@@ -1,4 +1,20 @@
 (() => {
+  // ---------- Intro alert ----------
+  // Shown over the lock screen on load. Enter dismisses; Exit destination TBD.
+  const introAlert = document.getElementById("introAlert");
+  if (introAlert) {
+    introAlert.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-action]");
+      if (!btn) return;
+      if (btn.dataset.action === "enter") {
+        introAlert.classList.add("hidden");
+      } else if (btn.dataset.action === "exit") {
+        // TODO: Yaniv to decide where Exit should lead. For now, dismiss.
+        introAlert.classList.add("hidden");
+      }
+    });
+  }
+
   // ---------- Clock + date ----------
   const pad = (n) => String(n).padStart(2, "0");
   const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];

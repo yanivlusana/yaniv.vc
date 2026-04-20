@@ -10,6 +10,20 @@
   <link rel="stylesheet" href="styles/main.css" />
 </head>
 <body>
+  <!-- Intro alert shown on load, over the lock screen -->
+  <div id="introAlert" class="alert-overlay" role="dialog" aria-modal="true" aria-labelledby="alertTitle">
+    <div class="alert-box">
+      <div class="alert-body">
+        <h3 id="alertTitle">This is only the beginning.</h3>
+        <p>This site is a love letter to iPhone OS 1 — the software that sparked my obsession with tech and that I'm deeply nostalgic about. Tap around and enjoy.</p>
+      </div>
+      <div class="alert-buttons">
+        <button type="button" class="alert-btn" data-action="exit">Exit</button>
+        <button type="button" class="alert-btn primary" data-action="enter">Enter</button>
+      </div>
+    </div>
+  </div>
+
   <div id="device">
     <!-- status bar is shared between lock and home -->
     <div id="statusbar">

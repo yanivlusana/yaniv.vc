@@ -135,12 +135,22 @@ body[data-screen="appview"] .padlock { display: none; }
   position: absolute;
   left: 10px; right: 10px; bottom: 18px;
 }
-/* Desktop: slide-to-unlock spans the full viewport width (like iPad) */
+/* Desktop: the dark-grey "bay" spans the full viewport like iPad, but
+   the actual slider track sits contained in the middle. */
 @media (min-width: 480px) {
   .lock-slider {
     position: fixed;
-    left: 14px; right: 14px; bottom: 14px;
+    left: 0; right: 0; bottom: 0;
     z-index: 200;
+    padding: 12px 16px;
+    background: linear-gradient(to bottom, #3c3c3c 0%, #1a1a1a 100%);
+    border-top: 1px solid rgba(255,255,255,.08);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 -2px 8px rgba(0,0,0,.5);
+    display: flex;
+    justify-content: center;
+  }
+  .lock-slider .lock-track {
+    width: 340px;
   }
 }
 .lock-track {
@@ -479,3 +489,64 @@ body[data-screen="appview"] .padlock { display: none; }
 
 /* ========== Unlock transition ========== */
 #lockscreen.unlocking { transform: translateY(-100%); transition: transform .35s ease-out; }
+
+/* ===== Intro alert (iOS 1 blue UIAlertView) ===== */
+.alert-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+.alert-overlay.hidden { display: none; }
+.alert-box {
+  width: min(280px, calc(100vw - 40px));
+  background: linear-gradient(to bottom,
+    #4a78c7 0%,
+    #2f57a3 55%,
+    #23468c 100%);
+  border: 1px solid rgba(0,0,0,.5);
+  border-radius: 10px;
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.35),
+    0 10px 30px rgba(0,0,0,.6);
+  overflow: hidden;
+  text-align: center;
+}
+.alert-body { padding: 18px 18px 14px; }
+.alert-body h3 {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 22px;
+  margin: 0 0 6px;
+  text-shadow: 0 1px 0 rgba(0,0,0,.25);
+}
+.alert-body p {
+  font-size: 13px;
+  line-height: 17px;
+  margin: 0;
+  color: rgba(255,255,255,.92);
+}
+.alert-buttons {
+  display: flex;
+  border-top: 1px solid rgba(0,0,0,.35);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18);
+}
+.alert-btn {
+  flex: 1;
+  padding: 11px 0;
+  background: transparent;
+  border: 0;
+  color: #fff;
+  font-size: 17px;
+  font-family: inherit;
+  cursor: pointer;
+  text-shadow: 0 1px 0 rgba(0,0,0,.25);
+}
+.alert-btn + .alert-btn { border-left: 1px solid rgba(0,0,0,.35); box-shadow: inset 1px 0 0 rgba(255,255,255,.18); }
+.alert-btn.primary { font-weight: 700; }
+.alert-btn:active { background: rgba(255,255,255,.15); }
