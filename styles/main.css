@@ -118,19 +118,37 @@ body[data-screen="appview"] .padlock { display: none; }
   background-position: center 56%;
   background-size: 112% auto;
 }
+/* Top ombré: charcoal gradient sits above the wallpaper, fading into
+   black behind the time/date — matches iOS 1/2 lock screen reference. */
+#lockscreen::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 240px;
+  background: linear-gradient(
+    to bottom,
+    rgba(80,80,80,.95) 0%,
+    rgba(55,55,55,.85) 25%,
+    rgba(25,25,25,.5)  60%,
+    rgba(0,0,0,0)      100%);
+  pointer-events: none;
+  z-index: 1;
+}
 #homescreen { background: #000; }
 
 /* ========== Lock screen ========== */
 #lockscreen { padding-top: 20px; }
 .lock-time {
+  position: relative;
+  z-index: 201;
   margin-top: 18px;
   text-align: center;
   text-shadow: 0 2px 4px rgba(0,0,0,.7);
 }
 .lock-hour {
-  /* iOS 1 lock clock is thin Helvetica at ~72px, weight 300-400 */
+  /* iOS 1 lock clock is thin Helvetica at ~72px, weight 100 (Helvetica Neue UltraLight) */
   font-size: 72px;
-  font-weight: 400;
+  font-weight: 100;
   letter-spacing: -2px;
   line-height: 1;
 }
@@ -142,55 +160,54 @@ body[data-screen="appview"] .padlock { display: none; }
   opacity: .95;
 }
 
-/* Mobile: .lock-slider is a transparent positioning wrapper; the
-   translucent dark rounded bar is .lock-track itself — single layer
-   matching iOS 1/2 reference. */
+/* .lock-slider is the GREY TRANSLUCENT OUTER BANNER — a rectangular
+   edge-to-edge band (no border-radius) with a soft grey gradient.
+   .lock-track sits inside as the rounded slide-control pill. This matches
+   the iOS 1 layered look: outer band + recessed inner channel. */
 .lock-slider {
   position: absolute;
-  left: 8px; right: 8px; bottom: 10px;
+  left: 0; right: 0; bottom: 0;
+  padding: 12px 16px;
+  display: flex;
+  justify-content: center;
+  background: linear-gradient(
+    to bottom,
+    rgba(85,85,85,.55) 0%,
+    rgba(45,45,45,.70) 100%);
+  border-top: 1px solid rgba(255,255,255,.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.18),
+    0 -1px 4px rgba(0,0,0,.45);
+  backdrop-filter: blur(12px) saturate(120%);
+  -webkit-backdrop-filter: blur(12px) saturate(120%);
+  z-index: 3;
 }
 
-/* Desktop: .lock-slider becomes the edge-to-edge dark strip; the
-   track inside is constrained. */
+/* Desktop: banner spans full viewport width and is fixed to bottom. */
 @media (min-width: 480px) {
   .lock-slider {
     position: fixed;
     left: 0; right: 0; bottom: 0;
-    padding: 10px 16px;
-    background:
-      repeating-linear-gradient(
-        90deg,
-        rgba(255,255,255,.04) 0px,
-        rgba(255,255,255,.04) 1px,
-        transparent 1px,
-        transparent 3px
-      ),
-      linear-gradient(to bottom, rgba(45,45,45,.82) 0%, rgba(15,15,15,.88) 100%);
-    border-top: 1px solid rgba(255,255,255,.1);
-    box-shadow: 0 -2px 8px rgba(0,0,0,.5);
     z-index: 200;
-    display: flex;
-    justify-content: center;
   }
   .lock-slider .lock-track {
     width: 340px;
+  }
+  /* At desktop the ombré is a fixed full-viewport bay matching the dock /
+     slide-slider treatment — not a floating box clipped to the 390 frame. */
+  #lockscreen::before {
+    position: fixed;
+    left: 0; right: 0; top: 0;
+    width: 100vw;
+    z-index: 199;
   }
 }
 .lock-track {
   position: relative;
   height: 46px;
-  /* iOS 1/2: single translucent dark rounded container (the whole
-     slide-to-unlock bar in reference #2) */
-  border-radius: 10px;
-  background:
-    linear-gradient(to bottom, rgba(0,0,0,.55) 0%, rgba(0,0,0,.72) 100%);
-  backdrop-filter: blur(10px) saturate(130%);
-  -webkit-backdrop-filter: blur(10px) saturate(130%);
-  border: 1px solid rgba(255,255,255,.12);
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.2),
-    inset 0 -1px 0 rgba(0,0,0,.4),
-    0 1px 4px rgba(0,0,0,.5);
+  width: 100%;
+  /* Transparent positioning wrapper — chevron and text sit directly on
+     the .lock-slider grey banner (reference #2 has no inner pill). */
   overflow: hidden;
 }
 .lock-track-text {
@@ -286,6 +303,65 @@ body[data-screen="appview"] .padlock { display: none; }
 /* Dock labels sit on the darker band — add extra shadow to read on metal */
 .dock .label {
   text-shadow: 0 1px 1px rgba(0,0,0,.8);
+}
+
+/* Desktop: dock becomes the edge-to-edge silver "bay" matching the
+   lock-slider treatment. Apps spread wider at desktop to feel native. */
+@media (min-width: 480px) {
+  .dock {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    margin: 0;
+    padding: 10px 16px 8px;
+    /* fixed wider app columns, centered horizontally */
+    grid-template-columns: repeat(4, 110px);
+    justify-content: center;
+    gap: 32px;
+    z-index: 200;
+  }
+  /* Home screen at desktop breaks out of the 390 device frame and fills
+     the viewport — 6×2 landscape grid with larger icons. */
+  #homescreen {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    padding: 48px 48px 130px;
+  }
+  #homescreen.active {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+  }
+  .app-grid {
+    flex: 0 1 auto;
+    width: auto;
+    max-width: none;
+    /* Match dock cadence: same 4-col footprint, same column width, same
+       horizontal gap — keeps it feeling like iPhone, not iPad. */
+    grid-template-columns: repeat(4, 110px);
+    grid-auto-rows: min-content;
+    gap: 28px 32px;
+    justify-content: center;
+    padding-top: 0;
+  }
+  .app-grid .icon {
+    width: 88px;
+    height: 88px;
+    border-radius: 18px;
+  }
+  .app-grid .label {
+    font-size: 14px;
+  }
+  .dock .icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 15px;
+  }
+  .dock .label {
+    font-size: 13px;
+  }
 }
 
 .app {
@@ -537,6 +613,73 @@ body[data-screen="appview"] .padlock { display: none; }
 .photo-nav.prev { left: 0; }
 .photo-nav.next { right: 0; }
 .photo-nav:active { background: rgba(0,0,0,.6); }
+
+/* ===== Desktop: app view fits to screen ===== */
+@media (min-width: 480px) {
+  #appview {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 150;
+  }
+  .appbar {
+    /* Below the 20px fixed status bar */
+    margin-top: 20px;
+    height: 52px;
+    padding: 0 24px;
+    grid-template-columns: 90px 1fr 90px;
+  }
+  .appbar-back { font-size: 14px; padding: 5px 12px 5px 10px; }
+  .appbar-title { font-size: 20px; }
+
+  /* Mail picker — center the list, keep iOS 1 grouped-table feel */
+  .mail-picker { padding: 32px 24px; }
+  .mail-picker > h2,
+  .mail-picker > .mail-group {
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .mail-picker h2 { font-size: 14px; padding: 4px 14px 8px; }
+  .mail-option { padding: 14px 18px; }
+  .mail-option .m-label { font-size: 18px; }
+  .mail-option .m-addr { font-size: 14px; }
+
+  /* SMS / QR — bigger QR, larger headline, content capped + centered */
+  .qr-wrap { padding: 60px 24px; }
+  .qr-wrap > * { max-width: 460px; margin-left: auto; margin-right: auto; }
+  .qr-wrap img { width: 100%; max-width: 420px; padding: 22px; border-radius: 22px; }
+  .qr-wrap .qr-placeholder { max-width: 420px; height: 360px; }
+  .qr-wrap h2 { margin-top: 28px; font-size: 28px; }
+  .qr-wrap p { margin-top: 12px; font-size: 16px; }
+
+  /* Notes — keep the legal-pad ruling but cap width so text stays readable */
+  .notes {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 14px 28px 60px 56px;
+    font-size: 19px;
+    line-height: 30px;
+    /* widen ruled-line gap to match larger font */
+    background:
+      repeating-linear-gradient(to bottom, transparent 0 29px, #9dbbe0 29px 30px),
+      linear-gradient(to right, transparent 0 41px, #d88a8a 41px 42px, transparent 42px 100%),
+      #fff4b8;
+  }
+  .notes h1 { font-size: 28px; line-height: 30px; }
+  .notes p { line-height: 30px; }
+  .notes .note-date { font-size: 13px; padding: 8px 0 14px; }
+
+  /* Photos — denser landscape grid that uses the screen */
+  .photos-grid {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 4px;
+    padding: 4px;
+  }
+  .photo-detail img { max-height: calc(100vh - 72px); }
+  .photo-nav { width: 56px; height: 88px; font-size: 40px; }
+}
 
 /* ========== Unlock transition ========== */
 #lockscreen.unlocking { transform: translateY(-100%); transition: transform .35s ease-out; }
