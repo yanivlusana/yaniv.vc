@@ -9,3 +9,10 @@ assets/photos/*.jpg
 assets/photos/*.JPG
 !assets/photos/thumbs/
 !assets/photos/full/
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example
