@@ -107,14 +107,29 @@
 
   const APPS = {
     sms: () => openApp({
-      title: "Messages",
+      title: "Text Messages",
       html: `
-        <div class="qr-wrap">
-          <img src="assets/whatsapp-qr.png"
-               alt="WhatsApp QR code"
-               onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'qr-placeholder',textContent:'Save your WhatsApp QR PNG as assets/whatsapp-qr.png'}))" />
-          <h2>Message me on WhatsApp</h2>
-          <p>Scan this QR code with your phone's camera to start a chat.</p>
+        <div class="sms-list">
+          <a class="sms-row" href="https://wa.me/12676256404" target="_blank" rel="noopener">
+            <div class="sms-meta">
+              <div class="sms-name">WhatsApp</div>
+              <div class="sms-preview">Message Yaniv via WhatsApp</div>
+            </div>
+            <div class="sms-side">
+              <div class="sms-time">Today</div>
+              <div class="sms-chevron">›</div>
+            </div>
+          </a>
+          <a class="sms-row" href="sms:+12676256404">
+            <div class="sms-meta">
+              <div class="sms-name">Text Message</div>
+              <div class="sms-preview">Message Yaniv via text message</div>
+            </div>
+            <div class="sms-side">
+              <div class="sms-time">Today</div>
+              <div class="sms-chevron">›</div>
+            </div>
+          </a>
         </div>`
     }),
 
